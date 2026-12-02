@@ -26,7 +26,7 @@ export function Projects() {
   const visible = filter === "all" ? projects : projects.filter((p) => p.band === filter);
 
   return (
-    <section id="projects" className="theme-light relative py-24 sm:py-28" aria-labelledby="projects-title">
+    <section data-theme="light" id="projects" className="relative py-24 sm:py-28" aria-labelledby="projects-title">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           id="projects-title"

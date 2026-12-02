@@ -10,7 +10,7 @@ const blocks = [
 
 export function About() {
   return (
-    <section id="about" className="theme-light relative py-24 sm:py-28" aria-labelledby="about-title">
+    <section data-theme="light" id="about" className="relative py-24 sm:py-28" aria-labelledby="about-title">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading id="about-title" title="About" />
         <Reveal className="grid grid-cols-1 gap-x-12 gap-y-8 border-t border-line pt-8 lg:grid-cols-3">

@@ -136,7 +136,7 @@ export function AgentConsole() {
   const elapsed = (i: number) => `+${((i + 1) * 0.42 + i * 0.07).toFixed(2)}s`;
 
   return (
-    <section id="agents" className="theme-dark relative py-24 sm:py-28" aria-labelledby="agents-title">
+    <section data-theme="dark" id="agents" className="relative py-24 sm:py-28" aria-labelledby="agents-title">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           id="agents-title"
