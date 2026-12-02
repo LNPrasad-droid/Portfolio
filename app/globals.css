@@ -1,40 +1,78 @@
 @import "tailwindcss";
 
 /* -------------------------------------------------------------------- */
-/* Design tokens: "Night pass" (Earth observation / ground station)      */
-/* Old token names are kept as aliases so every component picks up the  */
-/* new palette; new names (ink, signal, band-*) are used going forward. */
+/* Design tokens: two-tone. Sections alternate between a black and a     */
+/* white surface (.theme-dark / .theme-light); every token flips, so     */
+/* components only ever use the semantic names below.                    */
 /* -------------------------------------------------------------------- */
 
-:root {
-  /* Night-side ink, not black */
-  --ink: #08111c;
-  --ink-raised: #0e1a29;
-  --line: #22344a;
-  --line-strong: #33495f;
+:root,
+.theme-dark {
+  --ink: #0a0a0a;
+  --ink-raised: #151515;
+  --line: #2a2a2a;
+  --line-strong: #3d3d3d;
 
-  /* Text (all ≥ 8:1 on --ink) */
-  --text: #e6edf5;
-  --text-muted: #a3b3c6;
+  /* Text: 17.8:1 and 7.8:1 on --ink */
+  --text: #f4f3ef;
+  --text-muted: #a3a3a0;
 
-  /* Interaction: links, focus, the satellite */
-  --signal: #46d3c9;
-  --signal-ink: #04201d;
+  /* Interaction is monochrome: white on black */
+  --signal: #f4f3ef;
+  --signal-ink: #0a0a0a;
 
-  /* Sensor "false-colour" bands: one per data type, used to tag projects */
-  --band-vegetation: #86cf77; /* NDVI / optical */
-  --band-thermal: #f2925a; /* land surface temperature */
-  --band-radar: #9db2ff; /* SAR / multi-source */
-  --band-language: #c9a8ff; /* text / NLP */
+  /* Discipline tags (small dots and stripes only) */
+  --band-vegetation: #86cf77;
+  --band-thermal: #f2925a;
+  --band-radar: #9db2ff;
+  --band-language: #c9a8ff;
 
-  /* Aliases for older class names */
+  color-scheme: dark;
+}
+
+.theme-light {
+  --ink: #f4f3ef;
+  --ink-raised: #ebe9e3;
+  --line: #d6d3cb;
+  --line-strong: #b9b5ab;
+
+  /* Text: 17.5:1 and 6.8:1 on --ink */
+  --text: #0d0d0d;
+  --text-muted: #55554f;
+
+  /* Interaction: black on white */
+  --signal: #0d0d0d;
+  --signal-ink: #f4f3ef;
+
+  /* Darker tag colours so they stay ≥ 4.9:1 on white */
+  --band-vegetation: #2f6f2c;
+  --band-thermal: #a6460c;
+  --band-radar: #3346b8;
+  --band-language: #6d33c9;
+
+  color-scheme: light;
+}
+
+/* Each themed surface paints itself (base layer, so bg-* utilities still win) */
+@layer base {
+  .theme-dark,
+  .theme-light {
+    background-color: var(--ink);
+    color: var(--text);
+  }
+}
+
+/* Aliases must be re-declared wherever the theme flips */
+:root,
+.theme-dark,
+.theme-light {
   --bg-primary: var(--ink);
   --bg-secondary: var(--ink-raised);
   --surface-card: var(--ink-raised);
   --border-subtle: var(--line);
   --border-strong: var(--line-strong);
   --accent-blue: var(--signal);
-  --accent-blue-soft: rgba(70, 211, 201, 0.18);
+  --accent-blue-soft: rgba(127, 127, 127, 0.18);
   --accent-cyan: var(--signal);
   --accent-violet: var(--band-radar);
   --text-primary: var(--text);
@@ -110,8 +148,8 @@
 }
 
 ::selection {
-  background: rgba(70, 211, 201, 0.3);
-  color: var(--text);
+  background: var(--text);
+  color: var(--ink);
 }
 
 :focus-visible {
@@ -143,7 +181,7 @@
 /* -------------------------------------------------------------------- */
 
 .glass {
-  background: rgba(8, 17, 28, 0.82);
+  background: rgba(10, 10, 10, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--line);
@@ -262,6 +300,43 @@
   }
 }
 
+/* Pressable feedback (buttons, links styled as buttons) */
+.press {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Hero copy entrance: visible by default, animates on first paint */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.rise {
+  animation: rise 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+/* Hero focus chips */
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Skip link */
 .skip-link {
   position: absolute;
@@ -276,4 +351,59 @@
 }
 .skip-link:focus {
   top: 1rem;
+}
+
+/* Project point-cloud art: dots settle in, highlighted structure draws itself */
+@keyframes art-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes art-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.art-dots {
+  animation: art-in 0.7s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.art-line {
+  stroke-dasharray: 1;
+  animation: art-draw 0.9s cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+.art-cloud:not([data-visible]) .art-dots,
+.art-cloud:not([data-visible]) .art-line {
+  animation-play-state: paused;
+}
+.art-cloud {
+  transition: transform 400ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .art-cloud {
+    transform: scale(1.035);
+  }
+}
+
+/* Staggered list entrances (see components/ui/Reveal.tsx) */
+[data-reveal="pending"] .reveal-item {
+  opacity: 0;
+  transform: translateY(14px);
+}
+[data-reveal="play"] .reveal-item {
+  animation: rise 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+/* Press feedback for every button: instant, subtle */
+@layer base {
+  button:not(:disabled):active {
+    scale: 0.97;
+  }
 }

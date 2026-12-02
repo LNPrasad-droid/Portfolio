@@ -7,6 +7,7 @@ import type { Project } from "@/types";
 import { band as bands } from "@/lib/bands";
 import { ArchitectureAnimation } from "@/components/sections/ArchitectureAnimation";
 import { ScreenshotGallery } from "@/components/sections/ScreenshotGallery";
+import { ProjectArt } from "@/components/ui/ProjectArt";
 import { cn } from "@/lib/utils";
 
 interface ProjectModalProps {
@@ -81,7 +82,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[80] overflow-y-auto bg-ink"
+          className="theme-light fixed inset-0 z-[80] overflow-y-auto bg-ink"
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-title"
@@ -101,8 +102,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="mx-auto max-w-3xl px-6 py-20 sm:px-8"
           >
+            <div className="mb-8 overflow-hidden rounded-sm border border-line bg-ink-raised">
+              <ProjectArt id={project.id} band={project.band} />
+            </div>
             <div className={cn("border-l-[3px] pl-5", bands[project.band].border)}>
-              <p className="data text-sm text-text-muted">{project.data}</p>
+              <p className="data text-sm text-text-muted">{project.category}</p>
+              <p className="data mt-1 text-xs text-text-muted">{project.data}</p>
               <h2 id="project-title" className="display mt-3 text-3xl font-semibold sm:text-[2.6rem] sm:leading-tight">
                 {project.title}
               </h2>

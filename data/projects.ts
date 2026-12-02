@@ -9,12 +9,64 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
+    id: "agentic-geoai",
+    band: "radar",
+    data: "Sentinel-2, Landsat 8/9, user AOIs, reference documents",
+    slug: "agentic-geoai-platform",
+    title: "Agentic GeoAI Platform",
+    category: "Agentic AI · Multi-agent orchestration",
+    context: "Personal project",
+    codeUrl: "https://github.com/LNPrasad-droid/ai_report",
+    summary:
+      "Ask a question about an area of interest and a planner routes it through satellite, GIS, ML, retrieval and report agents, with every step traced and shown on a dashboard.",
+    thumbnail: "/images/projects/agentic-remote-sensing/thumbnail.svg",
+    technologies: ["FastAPI", "MongoDB", "ChromaDB", "Google Earth Engine", "Ollama", "React"],
+    featured: true,
+    caseStudy: {
+      overview:
+        "A full-stack platform where specialist agents handle each part of an Earth-observation question, from finding imagery to writing the report, and the user can watch the execution timeline.",
+      problemStatement:
+        "Answering 'is the vegetation in this area healthy?' takes several tools: imagery search, index calculation, a model, background documents and a written summary. Stitching them together by hand is slow and hard to trace.",
+      solution:
+        "A planner maps the question to an intent and a list of agents. An orchestrator runs them in order on a shared context, keeps going when one fails, and records a trace of each step with timing. The React dashboard shows jobs, maps and the execution timeline.",
+      architecture: [
+        { id: "a1", label: "Planner", description: "Maps the query to an intent (analyse area, detect anomalies, explain, report) and picks agents. Rule-based today, built behind an interface so an LLM planner can replace it." },
+        { id: "a2", label: "Orchestrator", description: "Runs agents in sequence on a shared context, degrades gracefully on failure, records an execution trace." },
+        { id: "a3", label: "Satellite & GIS agents", description: "Earth Engine search (Sentinel-2, Landsat 8/9), cloud masking, NDVI/NDWI/NDMI/SAVI/EVI/NDBI, zonal statistics." },
+        { id: "a4", label: "ML & Retrieval agents", description: "Registered crop models with confidence and feature importance; RAG with sentence-transformers and ChromaDB." },
+        { id: "a5", label: "Report agent", description: "Prompt templates and a local LLM through Ollama." },
+        { id: "a6", label: "React dashboard", description: "AOI upload, Leaflet map preview, jobs, execution timeline, monitoring charts, Firebase login." },
+      ],
+      techStack: ["FastAPI", "Pydantic", "MongoDB (Motor)", "ChromaDB", "sentence-transformers", "Google Earth Engine", "Ollama", "Firebase Auth", "React", "Vite", "Leaflet", "Recharts", "pytest"],
+      keyFeatures: [
+        "Planner → orchestrator → specialist agents with a per-step execution trace",
+        "Satellite search and spectral indices through Google Earth Engine",
+        "Document retrieval with embeddings and ChromaDB",
+        "LLM-written reports",
+        "Dashboard with map, job timeline and monitoring charts",
+      ],
+      challenges: [
+        "Keeping each agent independent so one failure doesn't stop the whole job",
+        "Making the execution visible to the user without dumping raw logs",
+      ],
+      results: [
+        "Layered FastAPI backend with versioned routers, auth and monitoring middleware",
+        "25 pytest tests across agents and services",
+      ],
+      lessonsLearned: [
+        "Traceability is what makes a multi-step AI system debuggable",
+        "Design the planner behind an interface so it can grow from rules to an LLM",
+      ],
+      gallery: [],
+    },
+  },
+  {
     id: "crop-detection",
     band: "vegetation",
     data: "Sentinel-1 SAR, Sentinel-2 MSI, KML field boundaries",
     slug: "geospatial-crop-detection",
     title: "Geospatial Crop Detection",
-    category: "Earth Observation · Machine Learning",
+    category: "Machine learning · Time-series classification",
     context: "MITCON internship",
     summary:
       "Per-crop detectors that decide whether a farm polygon grows cotton, rice, mango, papaya or pomegranate, using Sentinel-1 radar and Sentinel-2 optical time series from Google Earth Engine.",
@@ -62,12 +114,53 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "langgraph-rag",
+    band: "language",
+    data: "PDF, DOCX and TXT documents",
+    slug: "langgraph-document-rag",
+    title: "Document RAG with LangGraph",
+    category: "Generative AI · RAG",
+    context: "Personal project",
+    codeUrl: "https://github.com/LNPrasad-droid/rag",
+    summary:
+      "Upload PDF, DOCX or text files and ask questions; answers cite the exact file and page.",
+    thumbnail: "/images/projects/langgraph-rag/thumbnail.svg",
+    technologies: ["LangChain", "LangGraph", "ChromaDB", "Hugging Face", "OpenRouter", "FastAPI"],
+    caseStudy: {
+      overview:
+        "A small, clean retrieval-augmented generation service with a LangGraph state machine, a persistent Chroma store and source citations.",
+      problemStatement:
+        "LLMs answer confidently from memory. For questions about your own documents you need answers grounded in the text, with a citation you can check.",
+      solution:
+        "Documents are chunked with metadata, embedded with MiniLM and stored in Chroma. A LangGraph graph retrieves the top chunks, then generates an answer with a strict 'context only' prompt and returns the unique file/page sources.",
+      architecture: [
+        { id: "a1", label: "Upload", description: "FastAPI /upload accepts PDF, DOCX and TXT." },
+        { id: "a2", label: "Ingestion", description: "LangChain loaders → recursive chunking (500/50) with file and page metadata." },
+        { id: "a3", label: "Embeddings", description: "Hugging Face all-MiniLM-L6-v2." },
+        { id: "a4", label: "Vector store", description: "Persistent ChromaDB." },
+        { id: "a5", label: "LangGraph", description: "retrieve (k=4) → generate, with an LRU cache for repeated questions." },
+        { id: "a6", label: "Answer", description: "FastAPI /ask returns the answer plus file and page citations." },
+      ],
+      techStack: ["Python", "FastAPI", "LangChain", "LangGraph", "ChromaDB", "Hugging Face embeddings", "OpenRouter"],
+      keyFeatures: [
+        "Page-level source citations",
+        "LangGraph state machine for the RAG flow",
+        "Bounded LRU cache for repeated questions",
+        "Configurable model and chunking through environment variables",
+      ],
+      challenges: ["Keeping citations exact through chunking", "Refusing to answer when the context doesn't contain the answer"],
+      results: ["Working /upload and /ask API with cited answers"],
+      lessonsLearned: ["Small, explicit graphs are easier to test and extend than one big chain"],
+      gallery: [],
+    },
+  },
+  {
     id: "solar-thermal-risk",
     band: "thermal",
     data: "Landsat-8 TIRS (LST), Sentinel-2 NDVI, ERA5 / Open-Meteo weather",
     slug: "solar-thermal-risk-monitoring",
     title: "Solar Plant Thermal-Risk Monitoring",
-    category: "Earth Observation · Energy",
+    category: "Anomaly detection · LLM reporting",
     context: "MITCON internship",
     codeNote: "Code is private: it contains client plant data.",
     summary:
@@ -109,58 +202,6 @@ export const projects: Project[] = [
       lessonsLearned: [
         "Know the resolution limits of your sensor and say them up front",
         "Satellite screening works best as a way to point drones and crews at the right zones",
-      ],
-      gallery: [],
-    },
-  },
-  {
-    id: "agentic-geoai",
-    band: "radar",
-    data: "Sentinel-2, Landsat 8/9, user AOIs, reference documents",
-    slug: "agentic-geoai-platform",
-    title: "Agentic GeoAI Platform",
-    category: "Agentic AI · Earth Observation",
-    context: "Personal project",
-    codeUrl: "https://github.com/LNPrasad-droid/ai_report",
-    summary:
-      "Ask a question about an area of interest and a planner routes it through satellite, GIS, ML, retrieval and report agents, with every step traced and shown on a dashboard.",
-    thumbnail: "/images/projects/agentic-remote-sensing/thumbnail.svg",
-    technologies: ["FastAPI", "MongoDB", "ChromaDB", "Google Earth Engine", "Ollama", "React"],
-    featured: true,
-    caseStudy: {
-      overview:
-        "A full-stack platform where specialist agents handle each part of an Earth-observation question, from finding imagery to writing the report, and the user can watch the execution timeline.",
-      problemStatement:
-        "Answering 'is the vegetation in this area healthy?' takes several tools: imagery search, index calculation, a model, background documents and a written summary. Stitching them together by hand is slow and hard to trace.",
-      solution:
-        "A planner maps the question to an intent and a list of agents. An orchestrator runs them in order on a shared context, keeps going when one fails, and records a trace of each step with timing. The React dashboard shows jobs, maps and the execution timeline.",
-      architecture: [
-        { id: "a1", label: "Planner", description: "Maps the query to an intent (analyse area, detect anomalies, explain, report) and picks agents. Rule-based today, built behind an interface so an LLM planner can replace it." },
-        { id: "a2", label: "Orchestrator", description: "Runs agents in sequence on a shared context, degrades gracefully on failure, records an execution trace." },
-        { id: "a3", label: "Satellite & GIS agents", description: "Earth Engine search (Sentinel-2, Landsat 8/9), cloud masking, NDVI/NDWI/NDMI/SAVI/EVI/NDBI, zonal statistics." },
-        { id: "a4", label: "ML & Retrieval agents", description: "Registered crop models with confidence and feature importance; RAG with sentence-transformers and ChromaDB." },
-        { id: "a5", label: "Report agent", description: "Prompt templates and a local LLM through Ollama." },
-        { id: "a6", label: "React dashboard", description: "AOI upload, Leaflet map preview, jobs, execution timeline, monitoring charts, Firebase login." },
-      ],
-      techStack: ["FastAPI", "Pydantic", "MongoDB (Motor)", "ChromaDB", "sentence-transformers", "Google Earth Engine", "Ollama", "Firebase Auth", "React", "Vite", "Leaflet", "Recharts", "pytest"],
-      keyFeatures: [
-        "Planner → orchestrator → specialist agents with a per-step execution trace",
-        "Satellite search and spectral indices through Google Earth Engine",
-        "Document retrieval with embeddings and ChromaDB",
-        "LLM-written reports",
-        "Dashboard with map, job timeline and monitoring charts",
-      ],
-      challenges: [
-        "Keeping each agent independent so one failure doesn't stop the whole job",
-        "Making the execution visible to the user without dumping raw logs",
-      ],
-      results: [
-        "Layered FastAPI backend with versioned routers, auth and monitoring middleware",
-        "25 pytest tests across agents and services",
-      ],
-      lessonsLearned: [
-        "Traceability is what makes a multi-step AI system debuggable",
-        "Design the planner behind an interface so it can grow from rules to an LLM",
       ],
       gallery: [],
     },
@@ -214,47 +255,6 @@ export const projects: Project[] = [
         "Safety rules belong outside the LLM, where they can't be talked around",
         "Layering cheap and heavy sentiment models keeps responses fast",
       ],
-      gallery: [],
-    },
-  },
-  {
-    id: "langgraph-rag",
-    band: "language",
-    data: "PDF, DOCX and TXT documents",
-    slug: "langgraph-document-rag",
-    title: "Document RAG with LangGraph",
-    category: "Generative AI · RAG",
-    context: "Personal project",
-    codeUrl: "https://github.com/LNPrasad-droid/rag",
-    summary:
-      "Upload PDF, DOCX or text files and ask questions; answers cite the exact file and page.",
-    thumbnail: "/images/projects/langgraph-rag/thumbnail.svg",
-    technologies: ["LangChain", "LangGraph", "ChromaDB", "Hugging Face", "OpenRouter", "FastAPI"],
-    caseStudy: {
-      overview:
-        "A small, clean retrieval-augmented generation service with a LangGraph state machine, a persistent Chroma store and source citations.",
-      problemStatement:
-        "LLMs answer confidently from memory. For questions about your own documents you need answers grounded in the text, with a citation you can check.",
-      solution:
-        "Documents are chunked with metadata, embedded with MiniLM and stored in Chroma. A LangGraph graph retrieves the top chunks, then generates an answer with a strict 'context only' prompt and returns the unique file/page sources.",
-      architecture: [
-        { id: "a1", label: "Upload", description: "FastAPI /upload accepts PDF, DOCX and TXT." },
-        { id: "a2", label: "Ingestion", description: "LangChain loaders → recursive chunking (500/50) with file and page metadata." },
-        { id: "a3", label: "Embeddings", description: "Hugging Face all-MiniLM-L6-v2." },
-        { id: "a4", label: "Vector store", description: "Persistent ChromaDB." },
-        { id: "a5", label: "LangGraph", description: "retrieve (k=4) → generate, with an LRU cache for repeated questions." },
-        { id: "a6", label: "Answer", description: "FastAPI /ask returns the answer plus file and page citations." },
-      ],
-      techStack: ["Python", "FastAPI", "LangChain", "LangGraph", "ChromaDB", "Hugging Face embeddings", "OpenRouter"],
-      keyFeatures: [
-        "Page-level source citations",
-        "LangGraph state machine for the RAG flow",
-        "Bounded LRU cache for repeated questions",
-        "Configurable model and chunking through environment variables",
-      ],
-      challenges: ["Keeping citations exact through chunking", "Refusing to answer when the context doesn't contain the answer"],
-      results: ["Working /upload and /ask API with cited answers"],
-      lessonsLearned: ["Small, explicit graphs are easier to test and extend than one big chain"],
       gallery: [],
     },
   },

@@ -3,20 +3,25 @@ import type { ContactLink, NavItem } from "@/types";
 export const profile = {
   fullName: "Lakshmi Narasimha Prasad",
   displayName: "Leo",
-  headline: "AI/ML engineer working on Earth observation, data pipelines and agentic systems.",
+  headline: "AI/ML engineer building agents, models and the data pipelines behind them.",
   tagline:
-    "I build the pipelines that turn Sentinel and Landsat imagery into crop maps and solar-plant risk scores, and the APIs and agents that put those models in front of people.",
+    "I train classifiers on messy real-world data, wire LLMs into multi-step agents and RAG systems, and ship them as APIs people can use. Satellite imagery is one of the data sources I know best.",
   location: "Bengaluru, India",
   availability: "B.E. AIML, 2026. Open to AI/ML engineer, data science and data engineering roles.",
   about: {
     summary:
-      "B.E. in Artificial Intelligence & Machine Learning (CGPA 8.4, 2026). At MITCON I build Earth-observation ML pipelines on Google Earth Engine: Sentinel-1/2 crop detection and Landsat-8 thermal risk monitoring for solar plants, with gradient boosting, Random Forest and LSTM models.",
+      "B.E. in Artificial Intelligence & Machine Learning (CGPA 8.4, 2026). At MITCON I train and deploy ML models: gradient boosting, Random Forest and LSTM detectors on multi-temporal satellite features, plus LLM-written reports from model output.",
     goals:
-      "I care about honest validation as much as model choice: spatial train/test splits, leakage checks, and saying clearly what a 30 m thermal pixel can and cannot tell you. I want to keep building geospatial and applied-AI systems that hold up outside a notebook.",
+      "I care about honest evaluation as much as model choice: grouped train/test splits, leakage checks, calibrated probabilities, and checking an LLM's numbers against the source table before anyone reads them.",
     interests:
-      "Around the models I build the software: FastAPI and Flask services, RAG with LangGraph and ChromaDB, LLM reporting with OpenRouter and Ollama, and React dashboards. I also build NLP side projects, like RON, a CBT-style mental-health companion.",
+      "Around the models I build the software: agent orchestration, RAG with LangGraph and ChromaDB, FastAPI and Flask services, and React dashboards. Side projects include RON, an NLP companion with layered transformer sentiment models.",
   },
   resumeUrl: "/resume/leo-resume.pdf",
+  /**
+   * Portrait shown in the hero as an animated monochrome photo
+   * (e.g. "/images/portrait.jpg"). Empty = neural point-cloud head.
+   */
+  portrait: "",
 } as const;
 
 export const navItems: NavItem[] = [

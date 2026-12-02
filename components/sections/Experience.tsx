@@ -79,7 +79,7 @@ export function Experience() {
   const fill = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.4 });
 
   return (
-    <section id="experience" className="relative py-24 sm:py-28" aria-labelledby="experience-title">
+    <section id="experience" className="theme-dark relative py-24 sm:py-28" aria-labelledby="experience-title">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading id="experience-title" title="Experience" />
         <div className="relative pl-7 md:pl-10">

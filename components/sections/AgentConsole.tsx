@@ -136,7 +136,7 @@ export function AgentConsole() {
   const elapsed = (i: number) => `+${((i + 1) * 0.42 + i * 0.07).toFixed(2)}s`;
 
   return (
-    <section id="agents" className="relative py-24 sm:py-28" aria-labelledby="agents-title">
+    <section id="agents" className="theme-dark relative py-24 sm:py-28" aria-labelledby="agents-title">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           id="agents-title"
@@ -176,7 +176,7 @@ export function AgentConsole() {
 
           <div
             ref={consoleRef}
-            className="data min-h-[23rem] overflow-hidden rounded-sm border border-line bg-[#060d16] text-[13px] leading-relaxed"
+            className="data min-h-[23rem] overflow-hidden rounded-sm border border-line bg-ink-raised text-[13px] leading-relaxed"
           >
             <div className="flex items-center justify-between border-b border-line px-4 py-2 text-xs text-text-muted">
               <span>agent.run(&quot;{run.task}&quot;)</span>

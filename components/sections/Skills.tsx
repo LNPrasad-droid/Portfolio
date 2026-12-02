@@ -9,11 +9,11 @@ import type { SkillCategory } from "@/types";
 import { cn } from "@/lib/utils";
 
 const categories: SkillCategory[] = [
-  "Geospatial & Remote Sensing",
   "AI & Machine Learning",
   "Generative AI",
   "Programming Languages",
   "Frameworks",
+  "Geospatial & Remote Sensing",
   "Databases",
   "Cloud",
   "Developer Tools",
@@ -24,12 +24,12 @@ const categories: SkillCategory[] = [
  * Click/tap/keyboard driven, so it works without a mouse.
  */
 export function Skills() {
-  const [selectedId, setSelectedId] = useState(skills.find((s) => s.id === "gee")?.id ?? skills[0].id);
+  const [selectedId, setSelectedId] = useState(skills.find((s) => s.id === "langgraph")?.id ?? skills[0].id);
   const selected = skills.find((s) => s.id === selectedId) ?? skills[0];
   const reducedMotion = usePrefersReducedMotion();
 
   return (
-    <section id="skills" className="relative py-24 sm:py-28" aria-labelledby="skills-title">
+    <section id="skills" className="theme-light relative py-24 sm:py-28" aria-labelledby="skills-title">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           id="skills-title"
