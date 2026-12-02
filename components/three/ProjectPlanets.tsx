@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Html } from "@react-three/drei";
+import { Html, Line } from "@react-three/drei";
+import type { Line2 } from "three-stdlib";
 import * as THREE from "three";
 
 export interface PlanetSpec {
@@ -21,6 +22,7 @@ const ORBITS = [
 ] as const;
 
 const DEG = Math.PI / 180;
+const RING_OPACITY = 0.55;
 
 /**
  * Projects orbit the head like planets. Hovering one (or its button under
@@ -49,29 +51,21 @@ export function ProjectPlanets({
 
   const eulers = useMemo(() => ORBITS.map((o) => new THREE.Euler(o.tiltX * DEG, 0, o.tiltZ * DEG)), []);
 
-  const [rings] = useState(() =>
-    ORBITS.map((o) => {
-      const pts: THREE.Vector3[] = [];
-      for (let i = 0; i <= 160; i++) {
-        const a = (i / 160) * Math.PI * 2;
-        pts.push(new THREE.Vector3(Math.cos(a) * o.r, 0, Math.sin(a) * o.r));
-      }
-      const g = new THREE.BufferGeometry().setFromPoints(pts);
-      return new THREE.Line(g, new THREE.LineDashedMaterial({ color: "#5a5a56", dashSize: 0.05, gapSize: 0.07, transparent: true, opacity: 0.35 }));
-    }),
-  );
-  const ringRefs = useRef<(THREE.Line | null)[]>([]);
-  useEffect(() => {
-    ringRefs.current.forEach((r) => r?.computeLineDistances());
-  }, []);
-  useEffect(
-    () => () =>
-      rings.forEach((r) => {
-        r.geometry.dispose();
-        (r.material as THREE.Material).dispose();
+  // Orbit paths: screen-space lines (Line2) so they keep a visible width on
+  // high-density phone screens, where 1px WebGL lines nearly vanish
+  const ringPoints = useMemo(
+    () =>
+      ORBITS.map((o) => {
+        const pts: [number, number, number][] = [];
+        for (let i = 0; i <= 160; i++) {
+          const a = (i / 160) * Math.PI * 2;
+          pts.push([Math.cos(a) * o.r, 0, Math.sin(a) * o.r]);
+        }
+        return pts;
       }),
-    [rings],
+    [],
   );
+  const ringRefs = useRef<(Line2 | null)[]>([]);
 
   // Ease to half speed while the pointer is anywhere over the canvas, so
   // moving planets are easy to aim at; hovering one slows to a crawl
@@ -119,7 +113,7 @@ export function ProjectPlanets({
         frontRef.current.pos.copy(tmp);
       }
       const ring = ringRefs.current[i];
-      if (ring) (ring.material as THREE.LineDashedMaterial).opacity = hovered === p.id ? 0.9 : hovered ? 0.15 : 0.35;
+      if (ring) ring.material.opacity = hovered === p.id ? 0.95 : hovered ? 0.2 : RING_OPACITY;
     });
     frontRef.current.active = best > 0.6 * fit;
   });
@@ -132,11 +126,19 @@ export function ProjectPlanets({
 
       {planets.map((p, i) => (
         <group key={`ring-${p.id}`} rotation={eulers[i % eulers.length]} scale={fit}>
-          <primitive
-            ref={(el: THREE.Line | null) => {
+          <Line
+            ref={(el: Line2 | null) => {
               ringRefs.current[i] = el;
             }}
-            object={rings[i % rings.length]}
+            points={ringPoints[i % ringPoints.length]}
+            color="#9a9a94"
+            lineWidth={1.25}
+            dashed
+            dashSize={0.06}
+            gapSize={0.06}
+            transparent
+            opacity={RING_OPACITY}
+            depthWrite={false}
           />
         </group>
       ))}
