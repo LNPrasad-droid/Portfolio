@@ -5,6 +5,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { proceduralHead, type PointCloud } from "@/lib/pointCloud";
 import { usePrefersReducedMotion } from "@/hooks/usePointer";
+import { ProjectPlanets, type PlanetSpec } from "@/components/three/ProjectPlanets";
 
 const SIGNAL = new THREE.Color("#ffffff");
 const ORBIT_RADIUS = 1.65;
@@ -184,7 +185,16 @@ function buildGeometry(cloud: PointCloud) {
   return g;
 }
 
-function Scene({ portrait, reducedMotion }: { portrait?: string; reducedMotion: boolean }) {
+interface PlanetProps {
+  planets: PlanetSpec[];
+  hovered: string | null;
+  onHover: (id: string | null) => void;
+  onSelect: (id: string) => void;
+}
+
+function Scene({ portrait, reducedMotion, planetProps }: { portrait?: string; reducedMotion: boolean; planetProps: PlanetProps }) {
+  // the satellite owns the scan beam; planets report their front position unused
+  const planetFront = useRef({ pos: new THREE.Vector3(), active: false });
   // ---- point cloud (placeholder first, portrait when it loads) -------------
   const [geometry] = useState(() => buildGeometry(proceduralHead()));
   const [material] = useState(
@@ -422,15 +432,16 @@ function Scene({ portrait, reducedMotion }: { portrait?: string; reducedMotion: 
           <meshBasicMaterial color="#8a8a86" />
         </mesh>
       </group>
+      <ProjectPlanets {...planetProps} reducedMotion={reducedMotion} frontRef={planetFront} />
     </>
   );
 }
 
-export function NeuralHead({ portrait }: { portrait?: string }) {
+export function NeuralHead({ portrait, ...planetProps }: { portrait?: string } & PlanetProps) {
   const reducedMotion = usePrefersReducedMotion();
   return (
     <Canvas camera={{ position: [0, -0.35, 5.0], fov: 36 }} dpr={[1, 1.75]} gl={{ antialias: true, alpha: true }} aria-hidden="true">
-      <Scene portrait={portrait} reducedMotion={reducedMotion} />
+      <Scene portrait={portrait} reducedMotion={reducedMotion} planetProps={planetProps} />
     </Canvas>
   );
 }

@@ -82,7 +82,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="theme-light fixed inset-0 z-[80] overflow-y-auto bg-ink"
+          className="theme-dark fixed inset-0 z-[80] overflow-y-auto bg-ink"
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-title"

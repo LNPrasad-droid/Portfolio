@@ -10,6 +10,11 @@ import { Skills } from "@/components/sections/Skills";
 import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
 
+/**
+ * Black for the sections people look at and play with, white for the ones
+ * they read, grouped in pairs so the page changes colour only four times:
+ * landing | about + experience | projects + agent demo | stack + education | contact + footer
+ */
 export default function Home() {
   return (
     <>
@@ -18,19 +23,15 @@ export default function Home() {
         <Hero />
         <SectionBlend from="dark" to="light" />
         <About />
-        <SectionBlend from="light" to="dark" />
         <Experience />
-        <SectionBlend from="dark" to="light" />
-        <Projects />
         <SectionBlend from="light" to="dark" />
+        <Projects />
         <AgentConsole />
         <SectionBlend from="dark" to="light" />
         <Skills />
-        <SectionBlend from="light" to="dark" />
         <Education />
-        <SectionBlend from="dark" to="light" />
-        <Contact />
         <SectionBlend from="light" to="dark" />
+        <Contact />
       </main>
       <Footer />
     </>

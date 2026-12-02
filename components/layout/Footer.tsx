@@ -12,7 +12,7 @@ export function Footer() {
           </span>
         </div>
         <p className="text-xs text-text-muted">
-          Built with Next.js and three.js. Sun position is live; the satellite orbit is simulated.
+          Built with Next.js and three.js.
         </p>
       </div>
     </footer>
