@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/layout/Navbar";
-import { ThemeScroller } from "@/components/layout/ThemeScroller";
 import { Footer } from "@/components/layout/Footer";
+import { SectionBlend } from "@/components/ui/SectionBlend";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Experience } from "@/components/sections/Experience";
@@ -13,17 +13,24 @@ import { Contact } from "@/components/sections/Contact";
 export default function Home() {
   return (
     <>
-      <ThemeScroller />
       <Navbar />
       <main id="main">
         <Hero />
+        <SectionBlend from="dark" to="light" />
         <About />
+        <SectionBlend from="light" to="dark" />
         <Experience />
+        <SectionBlend from="dark" to="light" />
         <Projects />
+        <SectionBlend from="light" to="dark" />
         <AgentConsole />
+        <SectionBlend from="dark" to="light" />
         <Skills />
+        <SectionBlend from="light" to="dark" />
         <Education />
+        <SectionBlend from="dark" to="light" />
         <Contact />
+        <SectionBlend from="light" to="dark" />
       </main>
       <Footer />
     </>

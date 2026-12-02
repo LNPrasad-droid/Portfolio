@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function Education() {
   return (
-    <section data-theme="dark" id="education" className="relative py-24 sm:py-28" aria-labelledby="education-title">
+    <section id="education" className="theme-dark relative py-24 sm:py-28" aria-labelledby="education-title">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading id="education-title" title="Education" />
 
