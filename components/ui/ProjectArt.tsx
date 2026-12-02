@@ -245,7 +245,6 @@ export function ProjectArt({ id, band, className, animate = true }: { id: string
             strokeDasharray={hot ? undefined : "2 3"}
             className={animate && hot ? "art-line" : undefined}
             style={animate && hot ? { animationDelay: `${0.35 + i * 0.06}s` } : undefined}
-            pathLength={hot ? 1 : undefined}
           />
         ))}
       </g>

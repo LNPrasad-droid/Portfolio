@@ -5,6 +5,7 @@ import { skills } from "@/data/skills";
 import type { Skill, SkillCategory } from "@/types";
 import { usePrefersReducedMotion } from "@/hooks/usePointer";
 import { useInViewOnce } from "@/hooks/useInViewOnce";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
 
 /**
@@ -60,8 +61,10 @@ type Pt = { x: number; y: number };
 export function SkillGraph() {
   const edges = EDGES;
   const reducedMotion = usePrefersReducedMotion();
+  // Phones/tablets: two columns (all skills | projects) instead of four layers
+  const compact = useMediaQuery("(max-width: 1023px)");
   const [hovered, setHovered] = useState<string | null>(null);
-  const [pinned, setPinned] = useState<string | null>("langgraph");
+  const [pinned, setPinned] = useState<string | null>(null);
   const active = hovered ?? pinned;
 
   // ---- measure dot positions so edges connect real elements -----------------
@@ -153,15 +156,14 @@ export function SkillGraph() {
               <g key={key}>
                 <path
                   d={d}
-                  pathLength={1}
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth={on ? 1.5 : 0.8}
-                  strokeOpacity={active ? (on ? 0.85 : 0.08) : 0.22}
+                  strokeWidth={on ? 1.6 : 0.9}
+                  strokeOpacity={active ? (on ? 0.9 : 0.12) : 0.32}
                   className="graph-edge transition-[stroke-opacity,stroke-width] duration-300"
                   style={{ animationDelay: `${(i % 12) * 40}ms` }}
                 />
-                {!reducedMotion && (on || (!active && i % 5 === 0)) && (
+                {!reducedMotion && (on || (!active && i % 3 === 0)) && (
                   <circle r={on ? 2.6 : 1.8} fill="currentColor" opacity={on ? 0.95 : 0.5}>
                     <animateMotion dur={on ? "1.3s" : "3.2s"} begin={`${(i % 7) * 0.18}s`} repeatCount="indefinite" path={d} />
                   </circle>
@@ -171,7 +173,13 @@ export function SkillGraph() {
           })}
         </svg>
 
-        <div className="relative grid grid-cols-[1fr_1fr_1.15fr_1.15fr] gap-x-14">
+        <div
+          className={cn(
+            "relative grid",
+            compact ? "grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] gap-x-8" : "grid-cols-[1fr_1fr_1.15fr_1.15fr] gap-x-14",
+          )}
+        >
+          <SkillColumns compact={compact}>
           {layers.map((layer) => (
             <div key={layer.title}>
               <p className="data mb-4 text-xs text-text-muted">{layer.title}</p>
@@ -190,7 +198,8 @@ export function SkillGraph() {
                               type="button"
                               {...nodeHandlers(s.id)}
                               className={cn(
-                                "group inline-flex max-w-full items-center gap-2 rounded-sm bg-ink py-0.5 pr-1 text-left text-[14px] transition-colors duration-200",
+                                "group inline-flex max-w-full items-center gap-2 rounded-sm bg-ink py-0.5 pr-1 text-left transition-colors duration-200",
+                                compact ? "text-[13px]" : "text-[14px]",
                                 active && !lit ? "text-text-muted/60" : lit ? "text-text" : "text-text-muted hover:text-text",
                               )}
                             >
@@ -212,11 +221,12 @@ export function SkillGraph() {
               })}
             </div>
           ))}
+          </SkillColumns>
 
           {/* Output layer */}
           <div className="flex flex-col">
             <p className="data mb-4 text-xs text-text-muted">Projects & roles</p>
-            <ul className="flex flex-1 flex-col justify-center space-y-3">
+            <ul className={cn("flex flex-1 flex-col", compact ? "justify-around py-2" : "justify-center space-y-3")}>
               {outputs.map((o) => {
                 const lit = litNodes.has(o.id);
                 return (
@@ -225,14 +235,15 @@ export function SkillGraph() {
                       type="button"
                       {...nodeHandlers(o.id)}
                       className={cn(
-                        "inline-flex items-center gap-2.5 rounded-sm bg-ink py-1 pr-1 text-left text-[14px] font-semibold transition-colors duration-200",
+                        "inline-flex items-start gap-2.5 rounded-sm bg-ink py-1 pr-1 text-left font-semibold transition-colors duration-200",
+                        compact ? "text-[12.5px] leading-snug" : "text-[14px]",
                         active && !lit ? "text-text-muted/60" : "text-text",
                       )}
                     >
                       <span
                         ref={register(o.id)}
                         className={cn(
-                          "relative h-3 w-3 shrink-0 rounded-full border-2 transition-colors duration-200",
+                          "relative mt-0.5 h-3 w-3 shrink-0 rounded-full border-2 transition-colors duration-200",
                           lit ? "border-text bg-text" : "border-text bg-ink",
                         )}
                       >
@@ -249,7 +260,13 @@ export function SkillGraph() {
       </div>
 
       {/* What the current selection means */}
-      <div className="mt-8 min-h-[7rem] border-t border-line pt-5" aria-live="polite">
+      <div
+        className={cn(
+          "border-t border-line",
+          compact ? "sticky bottom-0 z-20 mt-4 max-h-[40vh] overflow-y-auto bg-ink/95 py-3 backdrop-blur-sm" : "mt-8 min-h-[7rem] pt-5",
+        )}
+        aria-live="polite"
+      >
         {activeSkill ? (
           <div className="grid gap-x-10 gap-y-3 md:grid-cols-[14rem_minmax(0,1fr)]">
             <div>
@@ -279,4 +296,9 @@ export function SkillGraph() {
       </div>
     </div>
   );
+}
+
+/** Desktop: the three skill layers are separate grid columns. Compact: one column. */
+function SkillColumns({ compact, children }: { compact: boolean; children: React.ReactNode }) {
+  return compact ? <div>{children}</div> : <>{children}</>;
 }
