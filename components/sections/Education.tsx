@@ -1,11 +1,13 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { education, certifications } from "@/data/education";
 import { Reveal } from "@/components/ui/Reveal";
+import { AsteroidBelt } from "@/components/ui/AsteroidBelt";
 
 export function Education() {
   return (
-    <section id="education" className="theme-dark relative py-24 sm:py-28" aria-labelledby="education-title">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="education" className="theme-light relative py-24 sm:py-28" aria-labelledby="education-title">
+      <AsteroidBelt />
+      <div className="relative mx-auto max-w-6xl px-6">
         <SectionHeading id="education-title" title="Education" />
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">

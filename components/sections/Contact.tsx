@@ -28,7 +28,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="theme-light relative py-24 sm:py-32" aria-labelledby="contact-title">
+    <section id="contact" className="theme-dark relative py-24 sm:py-32" aria-labelledby="contact-title">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           id="contact-title"

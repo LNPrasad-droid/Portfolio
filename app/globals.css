@@ -416,3 +416,26 @@
 svg[data-visible] .graph-edge {
   animation: line-in 0.9s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
+
+/* Asteroid belt (Education): slow drift back and forth plus a lazy spin.
+   Transform-only, so it never triggers layout or repaint of the section. */
+@keyframes asteroid-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--dx), var(--dy), 0);
+  }
+}
+@keyframes asteroid-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.asteroid {
+  animation: asteroid-drift 40s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.asteroid-spin {
+  animation: asteroid-spin 60s linear infinite;
+}

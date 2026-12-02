@@ -1,109 +1,76 @@
 "use client";
 
 import { useState } from "react";
-import { Lock, FolderGit2 } from "lucide-react";
+import dynamic from "next/dynamic";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectModal } from "@/components/sections/ProjectModal";
-import { OrbitDemo } from "@/components/sections/OrbitDemo";
-import { ProjectArt } from "@/components/ui/ProjectArt";
-import { Reveal } from "@/components/ui/Reveal";
 import { projects } from "@/data/projects";
-import { band as bands } from "@/lib/bands";
-import type { Band, Project } from "@/types";
-import { cn } from "@/lib/utils";
+import type { Project } from "@/types";
+import { projectPlanets as planets, shortTitle } from "@/lib/planets";
 
-const filters: { id: "all" | Band; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "radar", label: "Agentic AI" },
-  { id: "vegetation", label: "Classical ML" },
-  { id: "thermal", label: "Anomaly detection" },
-  { id: "language", label: "NLP & RAG" },
-];
+const ProjectSystem = dynamic(() => import("@/components/three/ProjectSystem").then((m) => m.ProjectSystem), {
+  ssr: false,
+  loading: () => <div className="h-full w-full" aria-hidden="true" />,
+});
 
+/**
+ * Projects as a small solar system: each project is a planet orbiting a
+ * point-cloud head. Hover slows the orbits and names the planet; click or
+ * tap opens that project. A hidden list of the same projects appears when
+ * tabbed into, so keyboard and screen-reader users can open them too.
+ */
 export function Projects() {
   const [active, setActive] = useState<Project | null>(null);
-  const [filter, setFilter] = useState<"all" | Band>("all");
-  const visible = filter === "all" ? projects : projects.filter((p) => p.band === filter);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const open = (id: string) => setActive(projects.find((p) => p.id === id) ?? null);
 
   return (
-    <section id="projects" className="theme-light relative py-24 sm:py-28" aria-labelledby="projects-title">
+    <section id="projects" className="theme-dark relative py-24 sm:py-28" aria-labelledby="projects-title">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           id="projects-title"
           title="Projects"
-          description="Agents, classifiers, anomaly detection and NLP. Filter by discipline, then open a project to read the problem, run its pipeline and see the stack."
+          description="Each planet is a project: agents, classifiers, anomaly detection and NLP. Open one to read the problem, run its pipeline and see the stack."
         />
+      </div>
 
-        <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter projects by data type">
-          {filters.map((f) => {
-            const on = filter === f.id;
-            const count = f.id === "all" ? projects.length : projects.filter((p) => p.band === f.id).length;
-            return (
-              <button
-                key={f.id}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setFilter(f.id)}
-                className={cn(
-                  "inline-flex items-center gap-2 rounded-sm border px-3 py-1.5 text-sm transition-colors",
-                  on ? "border-text bg-text text-ink" : "border-line-strong text-text-muted hover:text-text",
-                )}
-              >
-                {f.id !== "all" && <span className={cn("h-2 w-2 rounded-full", bands[f.id].bg)} aria-hidden="true" />}
-                {f.label}
-                <span className="data text-xs opacity-70">{count}</span>
-              </button>
-            );
-          })}
-        </div>
+      <div className="relative mx-auto h-[440px] sm:h-[min(78svh,640px)] max-w-7xl">
+        <ProjectSystem planets={planets} hovered={hovered} onHover={setHovered} onSelect={open} />
 
-        <Reveal as="ul" className="border-t border-line">
-          {visible.map((project) => (
-            <li key={project.id} className="reveal-item border-b border-line">
+        <p className="pointer-events-none absolute inset-x-0 bottom-2 text-center text-sm text-text-muted" aria-hidden="true">
+          {hovered ? (
+            <>
+              <span className="text-text">{shortTitle[hovered] ?? hovered}</span>: click to open
+            </>
+          ) : (
+            <>
+              <span className="sm:hidden">Tap a planet to open a project</span>
+              <span className="hidden sm:inline">Hover a planet to slow the orbits, click to open it</span>
+            </>
+          )}
+        </p>
+
+        {/* Keyboard and screen-reader way in: hidden until tabbed into */}
+        <ul
+          className="sr-only focus-within:not-sr-only focus-within:absolute focus-within:top-4 focus-within:left-6 focus-within:flex focus-within:flex-col focus-within:gap-1"
+          aria-label="Projects"
+        >
+          {planets.map((p) => (
+            <li key={p.id}>
               <button
                 type="button"
-                onClick={() => setActive(project)}
-                className="group grid w-full grid-cols-[3px_minmax(0,1fr)] gap-5 py-7 text-left sm:gap-7"
+                onClick={() => open(p.id)}
+                onFocus={() => setHovered(p.id)}
+                onBlur={() => setHovered(null)}
                 aria-haspopup="dialog"
+                className="inline-flex items-center gap-2 rounded-sm border border-line-strong bg-ink/80 px-2.5 py-1 text-sm text-text"
               >
-                <span className={cn("h-full rounded-full", bands[project.band].bg)} aria-hidden="true" />
-                <span className="grid gap-x-8 gap-y-4 lg:grid-cols-[13rem_minmax(0,1.3fr)_minmax(0,1fr)]">
-                  <span className="block max-w-xs overflow-hidden rounded-sm border border-line bg-ink-raised lg:max-w-none">
-                    <ProjectArt id={project.id} band={project.band} />
-                  </span>
-                  <span>
-                    <span className="data block text-xs text-text-muted">{project.category}</span>
-                    <span className="display mt-2 block text-2xl font-semibold text-text decoration-signal decoration-2 underline-offset-[6px] group-hover:underline sm:text-[1.7rem]">
-                      {project.title}
-                    </span>
-                    <span className="mt-3 block max-w-[62ch] text-[15px] leading-relaxed text-text-muted">
-                      {project.summary}
-                    </span>
-                  </span>
-                  <span className="flex flex-col justify-between gap-4 lg:items-end lg:text-right">
-                    <span className="data text-xs leading-6 text-text-muted lg:max-w-[30ch]">
-                      {project.technologies.join(", ")}
-                    </span>
-                    <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm lg:justify-end">
-                      {project.context && <span className="text-text-muted">{project.context}</span>}
-                      {project.codeUrl ? (
-                        <span className="inline-flex items-center gap-1.5 text-signal">
-                          <FolderGit2 size={14} aria-hidden="true" /> Code on GitHub
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 text-text-muted">
-                          <Lock size={13} aria-hidden="true" /> Private code
-                        </span>
-                      )}
-                    </span>
-                  </span>
-                </span>
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: p.color }} aria-hidden="true" />
+                {projects.find((x) => x.id === p.id)?.title}
               </button>
             </li>
           ))}
-        </Reveal>
-
-        <OrbitDemo />
+        </ul>
       </div>
 
       <ProjectModal project={active} onClose={() => setActive(null)} />

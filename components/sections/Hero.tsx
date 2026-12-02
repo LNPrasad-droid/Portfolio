@@ -1,8 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import dynamic from "next/dynamic";
 import { FileDown } from "lucide-react";
 import { profile } from "@/data/profile";
+import { projects } from "@/data/projects";
+import { projectPlanets } from "@/lib/planets";
+import { ProjectModal } from "@/components/sections/ProjectModal";
+import type { Project } from "@/types";
 
 const NeuralHead = dynamic(() => import("@/components/three/NeuralHead").then((m) => m.NeuralHead), {
   ssr: false,
@@ -16,16 +21,27 @@ const delay = (i: number) => ({ animationDelay: `${0.9 + i * 0.08}s` });
 
 /**
  * Centre-stage hero: the point-cloud head (built from my photo when one is
- * set) fills the middle, the satellite orbits it, and the name sits across
+ * set) fills the middle, my projects orbit it as planets (click one to
+ * open it), and the name sits across
  * the lower part of the head. The name uses difference blending so it stays
  * legible over both the black stage and the bright points.
  */
 export function Hero() {
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [active, setActive] = useState<Project | null>(null);
+  const open = (id: string) => setActive(projects.find((p) => p.id === id) ?? null);
+
   return (
     <section id="home" className="theme-dark relative flex min-h-[100svh] flex-col overflow-hidden">
-      {/* The head: full-bleed canvas, centred */}
+      {/* The head and its orbiting projects: full-bleed canvas, centred */}
       <div className="absolute inset-x-0 top-12 bottom-[30%] sm:bottom-[26%]">
-        <NeuralHead portrait={profile.portrait || undefined} />
+        <NeuralHead
+          portrait={profile.portrait || undefined}
+          planets={projectPlanets}
+          hovered={hovered}
+          onHover={setHovered}
+          onSelect={open}
+        />
       </div>
 
       <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 pt-24">
@@ -84,9 +100,10 @@ export function Hero() {
       </div>
 
       <p className="rise pointer-events-none absolute right-6 bottom-4 z-10 hidden max-w-xs text-right text-xs text-text-muted lg:block" style={delay(6)}>
-        {profile.portrait ? "My photo, animated." : "Neural point cloud."} It follows your cursor; the satellite
-        scans it on every pass.
+        {profile.portrait ? "My photo, animated." : "Neural point cloud."} It follows your cursor and the satellite
+        scans it. The planets are my projects: click one to open it.
       </p>
+      <ProjectModal project={active} onClose={() => setActive(null)} />
     </section>
   );
 }
