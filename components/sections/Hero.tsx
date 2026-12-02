@@ -22,7 +22,7 @@ const delay = (i: number) => ({ animationDelay: `${0.9 + i * 0.08}s` });
  */
 export function Hero() {
   return (
-    <section id="home" className="theme-dark relative flex min-h-[100svh] flex-col overflow-hidden">
+    <section data-theme="dark" id="home" className="relative flex min-h-[100svh] flex-col overflow-hidden">
       {/* The head: full-bleed canvas, centred */}
       <div className="absolute inset-x-0 top-12 bottom-[30%] sm:bottom-[26%]">
         <NeuralHead portrait={profile.portrait || undefined} />

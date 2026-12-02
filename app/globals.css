@@ -1,12 +1,82 @@
 @import "tailwindcss";
 
 /* -------------------------------------------------------------------- */
-/* Design tokens: two-tone. Sections alternate between a black and a     */
-/* white surface (.theme-dark / .theme-light); every token flips, so     */
-/* components only ever use the semantic names below.                    */
+/* Design tokens: two-tone. Each section declares data-theme="dark" or  */
+/* "light"; as you scroll, the page theme (on <html>) follows the section */
+/* in the middle of the screen and every colour cross-fades, because the */
+/* tokens are registered as animatable <color> properties.               */
+/* .theme-dark / .theme-light pin a fixed theme locally (nav, panels).   */
 /* -------------------------------------------------------------------- */
 
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0a0a0a;
+}
+@property --ink-raised {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #151515;
+}
+@property --line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2a2a2a;
+}
+@property --line-strong {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3d3d3d;
+}
+@property --text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4f3ef;
+}
+@property --text-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a3a3a0;
+}
+@property --signal {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4f3ef;
+}
+@property --signal-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0a0a0a;
+}
+@property --band-vegetation {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #86cf77;
+}
+@property --band-thermal {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f2925a;
+}
+@property --band-radar {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #9db2ff;
+}
+@property --band-language {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c9a8ff;
+}
+
+:root {
+  transition-property: --ink, --ink-raised, --line, --line-strong, --text, --text-muted, --signal, --signal-ink, --band-vegetation, --band-thermal, --band-radar, --band-language;
+  transition-duration: 0.8s;
+  transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
 :root,
+:root[data-theme="dark"],
 .theme-dark {
   --ink: #0a0a0a;
   --ink-raised: #151515;
@@ -30,25 +100,28 @@
   color-scheme: dark;
 }
 
+/* Light is a soft warm grey rather than bright white, so the page leans
+   dark overall while light sections still balance it */
+:root[data-theme="light"],
 .theme-light {
-  --ink: #f4f3ef;
-  --ink-raised: #ebe9e3;
-  --line: #d6d3cb;
-  --line-strong: #b9b5ab;
+  --ink: #e4e1da;
+  --ink-raised: #d9d5cc;
+  --line: #c4c0b6;
+  --line-strong: #a9a49a;
 
-  /* Text: 17.5:1 and 6.8:1 on --ink */
+  /* Text: 14.9:1 and 6.9:1 on --ink */
   --text: #0d0d0d;
-  --text-muted: #55554f;
+  --text-muted: #4a4943;
 
-  /* Interaction: black on white */
+  /* Interaction: black on light */
   --signal: #0d0d0d;
-  --signal-ink: #f4f3ef;
+  --signal-ink: #e4e1da;
 
-  /* Darker tag colours so they stay ≥ 4.9:1 on white */
-  --band-vegetation: #2f6f2c;
-  --band-thermal: #a6460c;
-  --band-radar: #3346b8;
-  --band-language: #6d33c9;
+  /* Darker tag colours so they stay ≥ 4.8:1 on light */
+  --band-vegetation: #2a6328;
+  --band-thermal: #953e0a;
+  --band-radar: #2e40a6;
+  --band-language: #6230b5;
 
   color-scheme: light;
 }

@@ -37,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`h-full antialiased ${archivo.variable} ${plexMono.variable}`}>
+    <html lang="en" data-theme="dark" className={`h-full antialiased ${archivo.variable} ${plexMono.variable}`}>
       <body className="min-h-full bg-ink text-text">
         <a href="#main" className="skip-link">
           Skip to content
