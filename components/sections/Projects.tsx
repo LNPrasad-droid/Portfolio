@@ -4,6 +4,9 @@ import { useState } from "react";
 import { Lock, FolderGit2 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectModal } from "@/components/sections/ProjectModal";
+import { OrbitDemo } from "@/components/sections/OrbitDemo";
+import { ProjectArt } from "@/components/ui/ProjectArt";
+import { Reveal } from "@/components/ui/Reveal";
 import { projects } from "@/data/projects";
 import { band as bands } from "@/lib/bands";
 import type { Band, Project } from "@/types";
@@ -11,10 +14,10 @@ import { cn } from "@/lib/utils";
 
 const filters: { id: "all" | Band; label: string }[] = [
   { id: "all", label: "All" },
-  { id: "vegetation", label: "Optical" },
-  { id: "thermal", label: "Thermal" },
-  { id: "radar", label: "Agentic" },
-  { id: "language", label: "Language" },
+  { id: "radar", label: "Agentic AI" },
+  { id: "vegetation", label: "Classical ML" },
+  { id: "thermal", label: "Anomaly detection" },
+  { id: "language", label: "NLP & RAG" },
 ];
 
 export function Projects() {
@@ -23,12 +26,12 @@ export function Projects() {
   const visible = filter === "all" ? projects : projects.filter((p) => p.band === filter);
 
   return (
-    <section id="projects" className="relative py-24 sm:py-28" aria-labelledby="projects-title">
+    <section id="projects" className="theme-light relative py-24 sm:py-28" aria-labelledby="projects-title">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           id="projects-title"
           title="Projects"
-          description="Each project is tagged by the kind of data it works on. Open one to read the problem, run its pipeline and see the stack."
+          description="Agents, classifiers, anomaly detection and NLP. Filter by discipline, then open a project to read the problem, run its pipeline and see the stack."
         />
 
         <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter projects by data type">
@@ -54,9 +57,9 @@ export function Projects() {
           })}
         </div>
 
-        <ul className="border-t border-line">
+        <Reveal as="ul" className="border-t border-line">
           {visible.map((project) => (
-            <li key={project.id} className="border-b border-line">
+            <li key={project.id} className="reveal-item border-b border-line">
               <button
                 type="button"
                 onClick={() => setActive(project)}
@@ -64,9 +67,12 @@ export function Projects() {
                 aria-haspopup="dialog"
               >
                 <span className={cn("h-full rounded-full", bands[project.band].bg)} aria-hidden="true" />
-                <span className="grid gap-x-10 gap-y-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+                <span className="grid gap-x-8 gap-y-4 lg:grid-cols-[13rem_minmax(0,1.3fr)_minmax(0,1fr)]">
+                  <span className="block max-w-xs overflow-hidden rounded-sm border border-line bg-ink-raised lg:max-w-none">
+                    <ProjectArt id={project.id} band={project.band} />
+                  </span>
                   <span>
-                    <span className="data block text-xs text-text-muted">{project.data}</span>
+                    <span className="data block text-xs text-text-muted">{project.category}</span>
                     <span className="display mt-2 block text-2xl font-semibold text-text decoration-signal decoration-2 underline-offset-[6px] group-hover:underline sm:text-[1.7rem]">
                       {project.title}
                     </span>
@@ -95,7 +101,9 @@ export function Projects() {
               </button>
             </li>
           ))}
-        </ul>
+        </Reveal>
+
+        <OrbitDemo />
       </div>
 
       <ProjectModal project={active} onClose={() => setActive(null)} />

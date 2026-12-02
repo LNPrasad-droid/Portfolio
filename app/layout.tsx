@@ -17,10 +17,10 @@ const plexMono = IBM_Plex_Mono({
 });
 
 const description =
-  "Lakshmi Narasimha Prasad (Leo): AI/ML engineer in Bengaluru building Earth-observation ML on Sentinel and Landsat data, plus applied NLP and RAG systems.";
+  "Lakshmi Narasimha Prasad (Leo): AI/ML engineer in Bengaluru building agents, RAG systems and ML models on real-world data, including satellite imagery.";
 
 export const metadata: Metadata = {
-  title: "Lakshmi Narasimha Prasad · AI/ML Engineer, Earth Observation",
+  title: "Lakshmi Narasimha Prasad · AI/ML Engineer",
   description,
   icons: { icon: "/favicon.ico" },
   openGraph: {

@@ -4,16 +4,17 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/hooks/usePointer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SkillGraph } from "@/components/sections/SkillGraph";
 import { skills } from "@/data/skills";
 import type { SkillCategory } from "@/types";
 import { cn } from "@/lib/utils";
 
 const categories: SkillCategory[] = [
-  "Geospatial & Remote Sensing",
   "AI & Machine Learning",
   "Generative AI",
   "Programming Languages",
   "Frameworks",
+  "Geospatial & Remote Sensing",
   "Databases",
   "Cloud",
   "Developer Tools",
@@ -24,20 +25,26 @@ const categories: SkillCategory[] = [
  * Click/tap/keyboard driven, so it works without a mouse.
  */
 export function Skills() {
-  const [selectedId, setSelectedId] = useState(skills.find((s) => s.id === "gee")?.id ?? skills[0].id);
+  const [selectedId, setSelectedId] = useState(skills.find((s) => s.id === "langgraph")?.id ?? skills[0].id);
   const selected = skills.find((s) => s.id === selectedId) ?? skills[0];
   const reducedMotion = usePrefersReducedMotion();
 
   return (
-    <section id="skills" className="relative py-24 sm:py-28" aria-labelledby="skills-title">
+    <section id="skills" className="theme-light relative py-24 sm:py-28" aria-labelledby="skills-title">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           id="skills-title"
           title="Stack"
-          description="Only tools I have shipped code with. Choose one to see where it was used."
+          description="Only tools I have shipped code with, wired to the projects and roles they powered. Choose any node to trace its connections."
         />
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        {/* Neural graph on wide screens */}
+        <div className="hidden lg:block">
+          <SkillGraph />
+        </div>
+
+        {/* Simple list on phones and tablets */}
+        <div className="grid grid-cols-1 gap-10 lg:hidden">
           <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {categories.map((category) => {
               const items = skills.filter((s) => s.category === category);

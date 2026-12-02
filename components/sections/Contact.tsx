@@ -4,6 +4,7 @@ import { useState } from "react";
 import { SatelliteDish } from "lucide-react";
 import { contactLinks } from "@/data/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 
 export function Contact() {
@@ -27,7 +28,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32" aria-labelledby="contact-title">
+    <section id="contact" className="theme-light relative py-24 sm:py-32" aria-labelledby="contact-title">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           id="contact-title"
@@ -75,9 +76,9 @@ export function Contact() {
           </div>
         )}
 
-        <ul className="mt-12 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal as="ul" className="mt-12 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
           {others.map((link) => (
-            <li key={link.id} className="border-b border-line sm:odd:border-r lg:border-r lg:last:border-r-0">
+            <li key={link.id} className="reveal-item border-b border-line sm:odd:border-r lg:border-r lg:last:border-r-0">
               <a
                 href={link.href}
                 target={link.href.startsWith("http") ? "_blank" : undefined}
@@ -90,7 +91,7 @@ export function Contact() {
               </a>
             </li>
           ))}
-        </ul>
+        </Reveal>
       </div>
     </section>
   );

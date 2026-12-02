@@ -25,7 +25,7 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
+        "theme-dark fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
         scrolled ? "glass border-line" : "border-transparent bg-transparent",
       )}
     >
