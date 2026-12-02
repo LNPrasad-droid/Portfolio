@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/hooks/usePointer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SkillGraph } from "@/components/sections/SkillGraph";
 import { skills } from "@/data/skills";
 import type { SkillCategory } from "@/types";
 import { cn } from "@/lib/utils";
@@ -34,10 +35,16 @@ export function Skills() {
         <SectionHeading
           id="skills-title"
           title="Stack"
-          description="Only tools I have shipped code with. Choose one to see where it was used."
+          description="Only tools I have shipped code with, wired to the projects and roles they powered. Choose any node to trace its connections."
         />
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        {/* Neural graph on wide screens */}
+        <div className="hidden lg:block">
+          <SkillGraph />
+        </div>
+
+        {/* Simple list on phones and tablets */}
+        <div className="grid grid-cols-1 gap-10 lg:hidden">
           <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {categories.map((category) => {
               const items = skills.filter((s) => s.category === category);
