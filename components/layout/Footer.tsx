@@ -3,7 +3,7 @@ import { profile } from "@/data/profile";
 
 export function Footer() {
   return (
-    <footer data-theme="dark" className="relative border-t border-line py-10">
+    <footer className="theme-dark relative py-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
         <div className="flex items-center gap-2.5 text-text-secondary">
           <LeoLogo size={22} />
